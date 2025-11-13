@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omolaiye Samuel - AI/ML Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+  <!-- NAVIGATION -->
+  <nav class="fixed w-full bg-white shadow z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="font-bold text-xl text-blue-600">Omolaiye Samuel</a>
+      <div class="space-x-6 hidden md:block">
+        <a href="#about" class="hover:text-blue-600 transition">About</a>
+        <a href="#skills" class="hover:text-blue-600 transition">Skills</a>
+        <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
+        <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-32 mt-16">
+    <div class="container mx-auto text-center px-6">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">Omolaiye Samuel</h1>
+      <p class="text-2xl md:text-3xl mb-6">AI & Machine Learning Engineer • LLMs • RAG • Automation</p>
+      <a href="#contact" class="bg-white text-blue-700 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition">
+        Get in Touch
+      </a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="container mx-auto px-6 py-24">
+    <div class="md:flex md:items-center md:space-x-12">
+      <img src="images/your-photo.jpg" alt="Profile" class="w-48 h-48 rounded-full mx-auto md:mx-0 mb-6 md:mb-0 shadow-lg" />
+      <div>
+        <h2 class="text-4xl font-bold mb-4">About Me</h2>
+        <p class="mb-4">
+          I am an <strong>AI & Machine Learning Engineer</strong> specializing in
+          <strong>LLMs, Retrieval-Augmented Generation (RAG)</strong>, workflow automation,
+          and intelligent enterprise systems.
+        </p>
+        <p class="mb-4">
+          I build <strong>production-grade AI systems</strong> that improve decision-making,
+          reduce manual work, and automate complex workflows across ESG, credit-risk, and business operations.
+        </p>
+        <p class="mb-4">
+          My stack includes <strong>LangChain, FastAPI, Python, Vector Databases, Docker, NLP,
+          MLOps pipelines, and modern deployment workflows</strong>.
+        </p>
+        <p class="mb-4">
+          I’m passionate about creating AI solutions that deliver measurable business value,
+          combining technical depth with strong communication and product thinking skills.
+        </p>
+        <p class="text-gray-600 italic">
+          “In a world drowning in information, data science is the lifeboat of knowledge.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE SKILLS -->
+  <section id="skills" class="bg-gray-100 py-24">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Core Skills</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-bold text-xl mb-2">AI & LLM Engineering</h3>
+          <p class="text-gray-700">RAG systems • Chatbots • Prompt Engineering • Fine-tuning • Evaluation Metrics • Context Optimization</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-bold text-xl mb-2">Machine Learning</h3>
+          <p class="text-gray-700">NLP • Embeddings • Classification • Regression • Time Series Forecasting • Feature Engineering</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-bold text-xl mb-2">Automation & Intelligent Systems</h3>
+          <p class="text-gray-700">Document AI • Workflow Bots • ESG & Risk Automation • OCR + Entity Extraction • Knowledge Graphs</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-bold text-xl mb-2">MLOps & Deployment</h3>
+          <p class="text-gray-700">FastAPI • Docker • CI/CD • Model Monitoring • MLflow • Streamlit • REST APIs • GitHub Actions</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-bold text-xl mb-2">Data Engineering & Tools</h3>
+          <p class="text-gray-700">Python • SQL • Pandas • NumPy • PyTorch • Pinecone • FAISS • LangChain • Scikit-learn</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-bold text-xl mb-2">Cloud & Infrastructure</h3>
+          <p class="text-gray-700">AWS (S3, Lambda, SageMaker) • GCP Vertex AI • Azure ML • Kubernetes (basics)</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-bold text-xl mb-2">Soft Skills & Product Thinking</h3>
+          <p class="text-gray-700">Technical Communication • Product Strategy • Cross-functional Leadership • System Design Thinking</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="container mx-auto px-6 py-24">
+    <h2 class="text-4xl font-bold text-center mb-12">Selected AI Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <!-- Project Card Example -->
+      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden cursor-pointer" onclick="openModal('modal1')">
+        <img src="images/esg.png" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="font-bold text-xl mb-2">ESG Assistant (RAG)</h3>
+          <p class="text-gray-600">RAG chatbot for ESG policies & documents.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden cursor-pointer" onclick="openModal('modal2')">
+        <img src="images/lesson.png" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="font-bold text-xl mb-2">Credit Risk Lesson Learnt Bot</h3>
+          <p class="text-gray-600">Summarizes credit history & risk cases.</p>
+        </div>
+      </div>
+
+      <!-- Add remaining projects the same way and assign unique modal IDs -->
+
+    </div>
+  </section>
+
+  <!-- Project Modals -->
+  <div id="modal1" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-50">
+    <div class="bg-white rounded-lg p-8 max-w-xl w-full relative">
+      <button onclick="closeModal('modal1')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">✖</button>
+      <h3 class="text-2xl font-bold mb-4">ESG Assistant (RAG)</h3>
+      <p class="mb-4">RAG-powered enterprise chatbot for querying ESG frameworks, policies, and clauses.</p>
+      <a href="#" class="text-blue-600 font-semibold hover:underline">View on GitHub</a>
+    </div>
+  </div>
+
+  <div id="modal2" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-50">
+    <div class="bg-white rounded-lg p-8 max-w-xl w-full relative">
+      <button onclick="closeModal('modal2')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">✖</button>
+      <h3 class="text-2xl font-bold mb-4">Credit Risk Lesson Learnt Bot</h3>
+      <p class="mb-4">Summarizes historical credit documentation and risk cases for faster analysis.</p>
+      <a href="#" class="text-blue-600 font-semibold hover:underline">View on GitHub</a>
+    </div>
+  </div>
+
+  <!-- Add remaining modals -->
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById(id).classList.add('flex');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.getElementById(id).classList.remove('flex');
+    }
+  </script>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-blue-600 text-white py-24">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-6">Get in Touch</h2>
+      <p class="mb-6 text-lg">Open to AI roles, remote jobs & collaborations.</p>
+
+      <p class="text-lg"><strong>Email:</strong> somolaiye53@gmail.com</p>
+      <p class="text-lg"><strong>Phone:</strong> 08120628065</p>
+      <p class="text-lg mb-6"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/your-linkedin" class="underline hover:text-gray-200">linkedin.com/in/your-linkedin</a></p>
+
+      <a href="mailto:somolaiye53@gmail.com" class="bg-white text-blue-700 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition">
+        Email Me
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-800 text-gray-300 py-6 text-center">
+    © 2025 Omolaiye Samuel — AI & Machine Learning Engineer
+  </footer>
+
+</body>
+</html>
