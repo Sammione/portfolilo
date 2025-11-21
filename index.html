@@ -1,247 +1,759 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omolaiye Samuel - AI/ML Engineer</title>
+  <title>Omolaiye Samuel — AI & Machine Learning Engineer</title>
+
+  <!-- Meta -->
+  <meta name="description" content="Omolaiye Samuel — AI & Machine Learning Engineer specialising in LLMs, RAG, automation and enterprise AI systems across ESG, credit risk and business operations." />
+  <meta property="og:title" content="Omolaiye Samuel — AI & Machine Learning Engineer" />
+  <meta property="og:description" content="Production-grade AI systems around documents, risk and decision-making: LLMs, RAG, automation and MLOps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-portfolio-url.com" />
+  <meta property="og:image" content="photo/Pro.jpeg" />
+
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#050816",
+            accent: "#2563eb",
+            softSilver: "#e5e7eb",
+            subtleBg: "#f3f4f6",
+          },
+          boxShadow: {
+            soft: "0 24px 60px rgba(15, 23, 42, 0.16)",
+            subtle: "0 10px 30px rgba(15, 23, 42, 0.10)",
+            glow: "0 0 40px rgba(37, 99, 235, 0.35)",
+          },
+          borderRadius: {
+            "3xl": "1.5rem",
+          },
+          keyframes: {
+            float: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-6px)" },
+            },
+            fadeUp: {
+              "0%": { opacity: 0, transform: "translateY(18px) scale(0.98)" },
+              "100%": { opacity: 1, transform: "translateY(0) scale(1)" },
+            },
+            pulseSoft: {
+              "0%, 100%": { opacity: 0.45 },
+              "50%": { opacity: 1 },
+            },
+          },
+          animation: {
+            float: "float 6s ease-in-out infinite",
+            fadeUp: "fadeUp 0.7s ease-out forwards",
+            pulseSoft: "pulseSoft 3s ease-in-out infinite",
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.16), transparent 55%),
+        #f3f4f6;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Better focus outline */
+    :focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 3px;
+    }
+
+    /* Scrollbar subtle styling (for desktop) */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.7);
+      border-radius: 999px;
+    }
+  </style>
 </head>
 
-<body class="bg-gray-50 text-gray-800 font-sans">
+<body class="text-primary antialiased">
 
-  <!-- ✅ NAVIGATION -->
-  <nav class="fixed w-full bg-white shadow z-50">
-    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="#" class="font-bold text-xl text-blue-600">Omolaiye Samuel</a>
-      <div class="space-x-6 hidden md:block">
-        <a href="#about" class="hover:text-blue-600 transition">About</a>
-        <a href="#skills" class="hover:text-blue-600 transition">Skills</a>
-        <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
-        <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 inset-x-0 z-30 bg-white/90 backdrop-blur-xl border-b border-softSilver/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2 group">
+          <div class="h-9 w-9 rounded-2xl bg-primary text-white flex items-center justify-center text-sm font-bold shadow-subtle group-hover:shadow-glow transition">
+            OS
+          </div>
+          <div class="leading-tight">
+            <p class="text-sm font-semibold group-hover:text-accent transition">
+              Omolaiye Samuel
+            </p>
+            <p class="text-[11px] text-gray-500">
+              AI & Machine Learning Engineer
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wide uppercase">
+          <a href="#about" class="nav-link text-gray-600 hover:text-accent transition">About</a>
+          <a href="#skills" class="nav-link text-gray-600 hover:text-accent transition">Skills</a>
+          <a href="#projects" class="nav-link text-gray-600 hover:text-accent transition">Projects</a>
+          <a href="#contact" class="nav-link text-gray-600 hover:text-accent transition">Contact</a>
+          <span class="ml-4 inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-[11px] border border-emerald-100">
+            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span>Open to roles</span>
+          </span>
+        </div>
+
+        <!-- Mobile button -->
+        <button
+          id="mobile-menu-button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-full text-gray-700 hover:bg-gray-100 border border-softSilver"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-width="1.7" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-softSilver bg-white/95 backdrop-blur">
+      <div class="px-4 py-3 space-y-2 text-sm">
+        <a href="#about" class="block py-1 hover:text-accent nav-link">About</a>
+        <a href="#skills" class="block py-1 hover:text-accent nav-link">Skills</a>
+        <a href="#projects" class="block py-1 hover:text-accent nav-link">Projects</a>
+        <a href="#contact" class="block py-1 hover:text-accent nav-link">Contact</a>
       </div>
     </div>
   </nav>
 
-  <!-- ✅ HERO -->
-  <header class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-32 mt-16">
-    <div class="container mx-auto text-center px-6">
-      <h1 class="text-5xl md:text-6xl font-bold mb-4">Omolaiye Samuel</h1>
-      <p class="text-2xl md:text-3xl mb-6">AI & Machine Learning Engineer • LLMs • RAG • Automation</p>
-      <a href="#contact" class="bg-white text-blue-700 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition">
-        Get in Touch
-      </a>
+  <!-- MAIN CONTENT -->
+  <main id="top" class="pt-24 pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- HERO -->
+      <section class="grid md:grid-cols-[1.65fr,1.2fr] gap-10 items-center reveal" id="hero">
+        <!-- Text -->
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 mb-1">
+            <span class="h-1.5 w-7 rounded-full bg-gradient-to-r from-accent to-emerald-400 animate-pulseSoft"></span>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-gray-500">
+              AI · MACHINE LEARNING · AUTOMATION
+            </p>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
+            AI & Machine Learning Engineer
+            <span class="block text-gray-700 text-lg sm:text-xl font-normal mt-3">
+              building LLM-powered systems, RAG pipelines and enterprise automation that actually ship.
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-gray-700 max-w-xl">
+            I design and ship <strong>production-grade AI systems</strong> that reduce manual work,
+            automate document-heavy workflows and improve decision-making across ESG, credit risk
+            and business operations.
+          </p>
+
+          <p class="text-sm sm:text-base text-gray-700 max-w-xl">
+            My work focuses on <strong>LLMs, Retrieval-Augmented Generation (RAG)</strong>, workflow automation and
+            API-first AI services that organisations can trust, monitor and integrate into existing tools.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary text-white text-sm font-medium hover:bg-black transition shadow-soft"
+            >
+              Get in touch
+            </a>
+            <a
+              href="https://github.com/Sammione"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-softSilver bg-white/90 text-sm text-primary hover:border-accent hover:text-accent transition"
+            >
+              View GitHub
+            </a>
+          </div>
+
+          <!-- Quick tags -->
+          <div class="flex flex-wrap gap-2 text-[11px] text-gray-700">
+            <span class="px-3 py-1 rounded-full bg-white border border-softSilver/80 shadow-subtle/10">
+              LLMs & RAG Systems
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white border border-softSilver/80 shadow-subtle/10">
+              ESG & Credit Risk Automation
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white border border-softSilver/80 shadow-subtle/10">
+              API-first AI Services
+            </span>
+          </div>
+        </div>
+
+        <!-- Side card -->
+        <div class="relative">
+          <!-- Glow background -->
+          <div class="absolute inset-0 blur-3xl bg-gradient-to-br from-accent/25 via-emerald-300/20 to-transparent -z-10"></div>
+
+          <div class="bg-white/95 rounded-3xl shadow-soft border border-softSilver/80 p-6 flex flex-col items-center md:items-start animate-float">
+            <div class="flex items-center md:items-start gap-4 w-full mb-4">
+              <div class="relative">
+                <img
+                  src="photo/Pro.jpeg"
+                  alt="Profile portrait of Omolaiye Samuel"
+                  class="w-24 h-24 rounded-2xl object-cover shadow-md"
+                />
+                <span class="absolute -bottom-1 -right-1 px-2 py-0.5 rounded-full bg-emerald-500 text-[10px] font-medium text-white shadow-subtle">
+                  Available
+                </span>
+              </div>
+              <div class="flex-1">
+                <h2 class="text-lg font-semibold mb-1">Omolaiye Samuel</h2>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-gray-500 mb-2">
+                  AI & MACHINE LEARNING ENGINEER
+                </p>
+                <p class="text-xs text-gray-600">
+                  Building reliable AI systems around documents, risk and decision-making for ESG, credit and operations teams.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 w-full text-xs text-gray-700 mb-4">
+              <div class="bg-gray-50 rounded-xl p-3 border border-softSilver/60">
+                <p class="text-gray-500 mb-1">Focus</p>
+                <p class="font-semibold">LLMs · RAG · Automation</p>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 border border-softSilver/60">
+                <p class="text-gray-500 mb-1">Domains</p>
+                <p class="font-semibold">ESG · Credit Risk · Ops</p>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 border border-softSilver/60">
+                <p class="text-gray-500 mb-1">Preferred stack</p>
+                <p class="font-semibold">Python · LangChain · FastAPI</p>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 border border-softSilver/60">
+                <p class="text-gray-500 mb-1">Location</p>
+                <p class="font-semibold">Lagos · Remote-friendly</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-gray-500 italic border-t border-softSilver pt-3 w-full">
+              “In a world drowning in information, data science is the lifeboat of knowledge.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="bg-white/95 rounded-3xl shadow-subtle border border-softSilver p-6 sm:p-8 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.3em] text-gray-400 mb-1">Section</p>
+            <h2 class="text-xl font-semibold">About Me</h2>
+          </div>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-100">
+            AI & ML Engineer
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 text-sm sm:text-base text-gray-700">
+          <div class="space-y-4">
+            <p>
+              I am an <strong>AI & Machine Learning Engineer</strong> specialising in
+              <strong>LLMs, Retrieval-Augmented Generation (RAG)</strong>, workflow automation and intelligent
+              enterprise systems.
+            </p>
+            <p>
+              I build <strong>production-grade AI systems</strong> that improve decision-making, reduce manual work
+              and automate complex document workflows across ESG, credit-risk, sustainability and business operations.
+            </p>
+            <p>
+              My stack includes <strong>LangChain, FastAPI, Python, Vector Databases, Docker, NLP</strong>,
+              MLOps pipelines and modern deployment workflows.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold text-primary">How I typically add value</h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+              <li class="flex gap-2">
+                <span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+                <span>Translating ESG, risk and operational requirements into clear AI use cases.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-1 h-1.5 w-1.5 rounded-full bg-accent"></span>
+                <span>Designing RAG and LLM workflows that are robust, explainable and maintainable.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-1 h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                <span>Delivering API-first AI services and tools that integrate into existing workflows.</span>
+              </li>
+            </ul>
+
+            <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl border border-softSilver bg-gray-50 p-3">
+                <p class="text-gray-500 mb-1">Experience</p>
+                <p class="font-semibold">End-to-end AI delivery</p>
+              </div>
+              <div class="rounded-xl border border-softSilver bg-gray-50 p-3">
+                <p class="text-gray-500 mb-1">Collaboration</p>
+                <p class="font-semibold">Engineering · Risk · ESG teams</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="bg-white/95 rounded-3xl shadow-subtle border border-softSilver p-6 sm:p-8 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.3em] text-gray-400 mb-1">Capabilities</p>
+            <h2 class="text-xl font-semibold">Core Skills</h2>
+          </div>
+          <p class="hidden sm:block text-xs text-gray-500">AI depth with practical engineering.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+
+          <div class="space-y-2 border border-softSilver/80 rounded-2xl p-4 bg-gray-50/80 hover:-translate-y-1 hover:shadow-soft transition">
+            <h3 class="font-semibold text-primary">AI & LLMs</h3>
+            <p class="text-gray-700">
+              RAG, chatbots, Q&A systems and prompt engineering for real-world use cases.
+            </p>
+            <ul class="text-gray-600 text-sm space-y-1 mt-1">
+              <li>• RAG pipelines & evaluation</li>
+              <li>• Chat-based assistants</li>
+              <li>• Prompt design & orchestration</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2 border border-softSilver/80 rounded-2xl p-4 bg-gray-50/80 hover:-translate-y-1 hover:shadow-soft transition">
+            <h3 class="font-semibold text-primary">Machine Learning</h3>
+            <ul class="text-gray-600 text-sm space-y-1">
+              <li>• NLP & embeddings</li>
+              <li>• Classification & ranking</li>
+              <li>• Time series & forecasting</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2 border border-softSilver/80 rounded-2xl p-4 bg-gray-50/80 hover:-translate-y-1 hover:shadow-soft transition">
+            <h3 class="font-semibold text-primary">Automation</h3>
+            <ul class="text-gray-600 text-sm space-y-1">
+              <li>• Document AI & ESG automation</li>
+              <li>• Workflow and support bots</li>
+              <li>• Decision support systems</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2 border border-softSilver/80 rounded-2xl p-4 bg-white hover:-translate-y-1 hover:shadow-soft transition">
+            <h3 class="font-semibold text-primary">Deployment</h3>
+            <p class="text-gray-700">Reliable services built for real users.</p>
+            <div class="flex flex-wrap gap-1.5 text-xs mt-1">
+              <span class="px-2 py-1 rounded-full bg-gray-100 text-primary">FastAPI</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100 text-primary">Docker</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100 text-primary">Streamlit</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100 text-primary">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 border border-softSilver/80 rounded-2xl p-4 bg-white hover:-translate-y-1 hover:shadow-soft transition">
+            <h3 class="font-semibold text-primary">Data & Infrastructure</h3>
+            <div class="flex flex-wrap gap-1.5 text-xs text-primary mt-1">
+              <span class="px-2 py-1 rounded-full bg-gray-100">Python</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100">SQL</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100">Pandas</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100">NumPy</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100">LangChain</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100">Pinecone</span>
+              <span class="px-2 py-1 rounded-full bg-gray-100">FAISS</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 border border-softSilver/80 rounded-2xl p-4 bg-white hover:-translate-y-1 hover:shadow-soft transition">
+            <h3 class="font-semibold text-primary">Soft Skills</h3>
+            <ul class="text-gray-600 text-sm space-y-1">
+              <li>• Communication with non-technical stakeholders</li>
+              <li>• Product thinking & prioritisation</li>
+              <li>• Leadership on focused technical initiatives</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="bg-white/95 rounded-3xl shadow-subtle border border-softSilver p-6 sm:p-8 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.3em] text-gray-400 mb-1">Work</p>
+            <h2 class="text-xl font-semibold">Selected AI Projects</h2>
+          </div>
+          <p class="hidden sm:block text-xs text-gray-500">ESG, risk and automation in practice.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+
+          <!-- ESG Assistant -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/ESG.png" alt="ESG Assistant" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">ESG Assistant (RAG)</h3>
+              <p class="text-xs text-gray-700">
+                RAG chatbot for ESG policies & documents, enabling contextual answers from complex ESG reports.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">RAG</span>
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">ESG</span>
+              </div>
+              <a href="https://github.com/Sammione/ESG-ASSISTANCE.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+          <!-- Credit Risk Bot -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/Credit.png" alt="Credit Risk Bot" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">Credit Risk Lesson Learnt Bot</h3>
+              <p class="text-xs text-gray-700">
+                Summarizes credit history & risk cases to support better lending decisions.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">NLP</span>
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">Summarization</span>
+              </div>
+              <a href="https://github.com/Sammione/CreditRisk.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+          <!-- FNI Negotiator Bot -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/FNI.png" alt="FNI Negotiator Bot" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">FNI Negotiator Bot</h3>
+              <p class="text-xs text-gray-700">
+                Handles frequently negotiated clauses, reducing repetitive manual review.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">Contracts</span>
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">LLM</span>
+              </div>
+              <a href="https://github.com/Sammione/FreqNI.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+          <!-- Sentiment Analyzer -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/sent.png" alt="Sentiment Analyzer" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">Sentiment Analyzer</h3>
+              <p class="text-xs text-gray-700">
+                LLM-powered customer sentiment classifier for feedback and reviews.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">Classification</span>
+              </div>
+              <a href="https://github.com/Sammione/Sentiment-Analyzer.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+          <!-- IT Support Bot -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/IT.png" alt="IT Support Bot" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">IT Support Bot</h3>
+              <p class="text-xs text-gray-700">
+                Automates troubleshooting & ticket triage to streamline IT support.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">Automation</span>
+              </div>
+              <a href="https://github.com/Sammione/IT-Support.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+          <!-- Portfolio Optimization -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/Port.png" alt="Portfolio Optimization" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">Portfolio Optimization</h3>
+              <p class="text-xs text-gray-700">
+                Balancing profit, risk & ESG impact for more responsible portfolios.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">Finance</span>
+              </div>
+              <a href="https://github.com/Sammione/Portfolio-Optimization-Balancing-Profit-Risk-ESG-Impact.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+          <!-- Fake News Prediction -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/Fake.png" alt="Fake News Prediction" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">Fake News Prediction</h3>
+              <p class="text-xs text-gray-700">
+                Transformer-based fake news detector for identifying deceptive content.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">NLP</span>
+              </div>
+              <a href="https://github.com/Sammione/Fake-New-Prediction-.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+          <!-- Greenwashing Detector -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/Green.png" alt="Greenwashing Detector" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">Greenwashing Detector</h3>
+              <p class="text-xs text-gray-700">
+                LLM classifier detecting potentially deceptive ESG claims.
+              </p>
+              <span class="inline-flex items-center text-xs font-medium text-gray-500">
+                GitHub link coming soon
+              </span>
+            </div>
+          </article>
+
+          <!-- MLOps Pipeline -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/Mlops.png" alt="MLOps Pipeline" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">MLOps Pipeline</h3>
+              <p class="text-xs text-gray-700">
+                CI/CD, monitoring & API deployment workflow for machine learning models.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">MLOps</span>
+              </div>
+              <a href="https://github.com/Sammione/MLops.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+          <!-- Customer Lifetime Value -->
+          <article class="group bg-gray-50 rounded-2xl overflow-hidden border border-softSilver hover:bg-white hover:border-accent/60 hover:shadow-soft transition hover:-translate-y-1">
+            <img src="photo/customer.png" alt="Customer Lifetime Value Prediction" class="w-full h-40 object-cover" />
+            <div class="p-4 space-y-2">
+              <h3 class="font-semibold text-primary text-sm">Customer Lifetime Value Prediction</h3>
+              <p class="text-xs text-gray-700">
+                Predicts long-term customer revenue to support retention and marketing strategy.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-gray-600">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-softSilver">Forecasting</span>
+              </div>
+              <a href="https://github.com/Sammione/Customer_Life_Time_Value.git"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center text-xs font-semibold text-accent group-hover:underline">
+                GitHub →
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="bg-white/95 rounded-3xl shadow-subtle border border-softSilver p-6 sm:p-8 reveal">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.3em] text-gray-400 mb-1">Contact</p>
+            <h2 class="text-xl font-semibold">Get in Touch</h2>
+          </div>
+        </div>
+
+        <p class="text-sm text-gray-700 mb-5 max-w-xl">
+          Open to AI roles, remote jobs and collaborations around LLMs, RAG, automation and intelligent systems.
+        </p>
+
+        <div class="space-y-2 text-sm text-gray-800 mb-6">
+          <p>
+            <span class="font-semibold text-primary">Email:</span>
+            <a href="mailto:somolaiye53@gmail.com" class="ml-1 text-accent hover:underline">
+              somolaiye53@gmail.com
+            </a>
+          </p>
+          <p>
+            <span class="font-semibold text-primary">Phone:</span>
+            <a href="tel:+2348120628065" class="ml-1 text-accent hover:underline">
+              08120628065
+            </a>
+          </p>
+          <p>
+            <span class="font-semibold text-primary">LinkedIn:</span>
+            <a
+              href="https://www.linkedin.com/in/samuel-omolaiye-47b803195"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ml-1 text-accent hover:underline break-all"
+            >
+              www.linkedin.com/in/samuel-omolaiye-47b803195
+            </a>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="mailto:somolaiye53@gmail.com"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary text-white text-sm font-medium hover:bg-black transition shadow-subtle"
+          >
+            Email Me
+          </a>
+          <a
+            href="https://github.com/Sammione"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-softSilver bg-white text-sm text-primary hover:border-accent hover:text-accent transition"
+          >
+            View GitHub
+          </a>
+        </div>
+      </section>
+
     </div>
-  </header>
+  </main>
 
-  <!-- ✅ ABOUT SECTION -->
-  <section id="about" class="container mx-auto px-6 py-24">
-    <div class="md:flex md:items-center md:space-x-12">
-
-      <img src="photo/Pro.jpeg" alt="Profile"
-           class="w-48 h-48 rounded-full mx-auto md:mx-0 mb-6 md:mb-0 shadow-lg" />
-
-      <div>
-        <h2 class="text-4xl font-bold mb-4">About Me</h2>
-
-        <p class="mb-4">
-          I am an <strong>AI & Machine Learning Engineer</strong> specializing in
-          <strong>LLMs, Retrieval-Augmented Generation (RAG)</strong>,
-          workflow automation and intelligent enterprise systems.
-        </p>
-
-        <p class="mb-4">
-          I build <strong>production-grade AI systems</strong> that improve decision-making,
-          reduce manual work and automate complex document workflows across ESG,
-          credit-risk, sustainability and business operations.
-        </p>
-
-        <p class="mb-4">
-          My stack includes <strong>LangChain, FastAPI, Python, Vector Databases,
-          Docker, NLP, MLOps pipelines and modern deployment workflows</strong>.
-        </p>
-
-        <p class="mb-4">
-          I’m passionate about creating AI solutions that deliver measurable business value,
-          and I combine technical depth with strong communication and product thinking skills.
-        </p>
-
-        <p class="text-gray-600 italic">
-          “In a world drowning in information, data science is the lifeboat of knowledge.”
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ✅ SKILLS SECTION -->
-  <section id="skills" class="bg-gray-100 py-24">
-    <div class="container mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-12">Core Skills</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-        <div class="bg-white p-6 rounded-lg shadow">
-          <h3 class="font-bold text-xl mb-2">AI & LLMs</h3>
-          <p>RAG, Chatbots, Prompt Engineering, Q&A systems</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow">
-          <h3 class="font-bold text-xl mb-2">Machine Learning</h3>
-          <p>NLP, Embeddings, Classification, Time Series</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow">
-          <h3 class="font-bold text-xl mb-2">Automation</h3>
-          <p>Document AI, ESG Automation, Workflow Bots</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow">
-          <h3 class="font-bold text-xl mb-2">Deployment</h3>
-          <p>FastAPI, Docker, Streamlit, REST APIs</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow">
-          <h3 class="font-bold text-xl mb-2">Data Tools</h3>
-          <p>Python, SQL, Pandas, NumPy, Pinecone, FAISS</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-lg shadow">
-          <h3 class="font-bold text-xl mb-2">Soft Skills</h3>
-          <p>Communication, Product Thinking, Leadership</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ✅ PROJECTS SECTION -->
-  <section id="projects" class="container mx-auto px-6 py-24">
-    <h2 class="text-4xl font-bold text-center mb-12">Selected AI Projects</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-
-      <!-- ✅ Project Template -->
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/ESG.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">ESG Assistant (RAG)</h3>
-          <p class="text-gray-600 mb-4">RAG chatbot for ESG policies & documents.</p>
-          <a href="https://github.com/Sammione/ESG-ASSISTANCE.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/Credit.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">Credit Risk Lesson Learnt Bot</h3>
-          <p class="text-gray-600 mb-4">Summarizes credit history & risk cases.</p>
-          <a href="https://github.com/Sammione/CreditRisk.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/FNI.png"w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">FNI Negotiator Bot</h3>
-          <p class="text-gray-600 mb-4">Handles frequently negotiated clauses.</p>
-          <a href="https://github.com/Sammione/FreqNI.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/sent.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">Sentiment Analyzer</h3>
-          <p class="text-gray-600 mb-4">LLM-powered customer sentiment classifier.</p>
-          <a href="https://github.com/Sammione/Sentiment-Analyzer.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/IT.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">IT Support Bot</h3>
-          <p class="text-gray-600 mb-4">Automates troubleshooting & ticket triage.</p>
-          <a href="https://github.com/Sammione/IT-Support.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <!-- ✅ Extra Projects -->
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/Port.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">Portfolio Optimization</h3>
-          <p class="text-gray-600 mb-4">Balancing profit, risk & ESG impact.</p>
-          <a href="https://github.com/Sammione/Portfolio-Optimization-Balancing-Profit-Risk-ESG-Impact.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/Fake.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">Fake News Prediction</h3>
-          <p class="text-gray-600 mb-4">Transformer-based fake news detector.</p>
-          <a href="https://github.com/Sammione/Fake-New-Prediction-.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/Green.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">Greenwashing Detector</h3>
-          <p class="text-gray-600 mb-4">LLM classifier detecting deceptive ESG claims.</p>
-          <a href="#" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/Mlops.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">MLOps Pipeline</h3>
-          <p class="text-gray-600 mb-4">CI/CD, monitoring & API deployment workflow.</p>
-          <a href="https://github.com/Sammione/MLops.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden">
-        <img src="photo/customer.png" class="w-full h-48 object-cover">
-        <div class="p-6">
-          <h3 class="font-bold text-xl mb-2">Customer Lifetime Value Prediction</h3>
-          <p class="text-gray-600 mb-4">Predicts long-term customer revenue.</p>
-          <a href="https://github.com/Sammione/Customer_Life_Time_Value.git" class="text-blue-600 font-semibold hover:underline">GitHub</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ✅ CONTACT -->
-<section id="contact" class="bg-blue-600 text-white py-16 sm:py-20">
-  <div class="container mx-auto px-4 text-center">
-    <h2 class="text-3xl sm:text-4xl font-bold mb-4">Get in Touch</h2>
-    <p class="mb-4 text-base sm:text-lg">Open to AI roles, remote jobs & collaborations.</p>
-
-    <p class="text-base sm:text-lg"><strong>Email:</strong> somolaiye53@gmail.com</p>
-    <p class="text-base sm:text-lg"><strong>Phone:</strong> 08120628065</p>
-    <p class="text-base sm:text-lg mb-4">
-      <strong>LinkedIn:</strong>
-      <a href="https://www.linkedin.com/in/samuel-omolaiye-47b803195" target="_blank" rel="noopener noreferrer" class="text-white underline hover:text-gray-200">
-        www.linkedin.com/in/samuel-omolaiye-47b803195
-      </a>
-    </p>
-
-    <a href="mailto:somolaiye53@gmail.com"
-       class="bg-white text-blue-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition">
-      Email Me
-    </a>
-  </div>
-</section>
-
-
-  <!-- ✅ FOOTER -->
-  <footer class="bg-gray-800 text-gray-300 py-6 text-center">
+  <!-- FOOTER -->
+  <footer class="border-t border-softSilver bg-white/90 py-4 text-center text-xs text-gray-500">
     © 2025 Omolaiye Samuel — AI & Machine Learning Engineer
   </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Mobile nav
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    if (menuButton) {
+      menuButton.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+
+    // Reveal on scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible', 'animate-fadeUp');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 120;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('text-accent', 'font-semibold');
+        const href = link.getAttribute('href');
+        if (href && href.includes(current)) {
+          link.classList.add('text-accent', 'font-semibold');
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
